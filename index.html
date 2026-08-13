@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=AW-17821524326"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){ dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'AW-17821524326');
+    </script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Verificação em andamento</title>
+
+    <style>
+        :root{
+            --bg:#140f1f;
+            --panel:#1c1530;
+            --panel2:#161026;
+            --edge:#2c2244;
+            --ink:#eef2f8;
+            --dim:#9a93b5;
+            --brand:#8b5cf6;
+            --brand2:#7c3aed;
+            --warn:#f0b429;
+            --r:20px;
+        }
+        *{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+        html,body{ height:100%; }
+        body{
+            margin:0;
+            font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+            background:
+                radial-gradient(1200px 600px at 50% -10%, #241a3a 0%, var(--bg) 60%);
+            color:var(--ink);
+        }
+        .shell{
+            max-width:440px;
+            margin:0 auto;
+            min-height:100%;
+            padding:22px 18px 120px;
+            display:flex;
+            flex-direction:column;
+            gap:16px;
+        }
+
+        .brandRow{
+            display:flex;
+            align-items:center;
+            justify-content:space-between;
+        }
+        .brandMark{
+            display:flex;
+            align-items:center;
+            gap:8px;
+            font-weight:800;
+            font-size:13px;
+            letter-spacing:.3px;
+            color:var(--dim);
+        }
+        .brandMark .dotL{
+            width:9px;height:9px;border-radius:50%;
+            background:var(--brand);
+            box-shadow:0 0 0 5px rgba(139,92,246,.18);
+        }
+        .idTag{
+            font-size:11px;
+            color:var(--dim);
+            border:1px solid var(--edge);
+            padding:6px 10px;
+            border-radius:999px;
+            background:var(--panel2);
+        }
+
+        .card{
+            border:1px solid var(--edge);
+            border-radius:var(--r);
+            background:linear-gradient(180deg,var(--panel),var(--panel2));
+            box-shadow:0 20px 50px rgba(0,0,0,.35);
+            padding:24px 20px 20px;
+            display:flex;
+            flex-direction:column;
+            align-items:center;
+            gap:10px;
+            text-align:center;
+        }
+
+        .ring{
+            position:relative;
+            width:148px;
+            height:148px;
+            margin:6px 0 4px;
+        }
+        .ring svg{ transform:rotate(-90deg); }
+        .ring circle{
+            fill:none;
+            stroke-width:10;
+            stroke-linecap:round;
+        }
+        .ring .track{ stroke:#2a2140; }
+        .ring .fill{
+            stroke:var(--brand);
+            stroke-dasharray:402;
+            stroke-dashoffset:402;
+            transition:stroke-dashoffset .25s linear;
+            filter:drop-shadow(0 0 6px rgba(139,92,246,.55));
+        }
+        .ringNum{
+            position:absolute;
+            inset:0;
+            display:flex;
+            flex-direction:column;
+            align-items:center;
+            justify-content:center;
+        }
+        .ringNum b{ font-size:30px; font-weight:900; }
+        .ringNum span{ font-size:11px; color:var(--dim); margin-top:2px; }
+
+        h1{
+            margin:6px 0 0;
+            font-size:19px;
+            font-weight:800;
+            line-height:1.25;
+        }
+        p.lead{
+            margin:0;
+            font-size:13px;
+            color:var(--dim);
+            line-height:1.5;
+            max-width:340px;
+        }
+
+        .checklist{
+            width:100%;
+            margin-top:14px;
+            display:flex;
+            flex-direction:column;
+            gap:8px;
+            text-align:left;
+        }
+        .chk{
+            display:flex;
+            align-items:center;
+            gap:10px;
+            padding:11px 12px;
+            border-radius:14px;
+            border:1px solid var(--edge);
+            background:var(--panel2);
+            transition:.2s ease;
+        }
+        .chk .ico{
+            width:22px;height:22px;
+            border-radius:50%;
+            border:1.5px solid var(--edge);
+            display:grid;
+            place-items:center;
+            flex:0 0 auto;
+            font-size:12px;
+            color:var(--dim);
+            font-weight:900;
+        }
+        .chk .txt{ font-size:13px; color:var(--dim); font-weight:600; }
+        .chk.active{
+            border-color:rgba(240,180,41,.35);
+            background:rgba(240,180,41,.06);
+        }
+        .chk.active .ico{
+            border-color:var(--warn);
+            color:var(--warn);
+        }
+        .chk.active .txt{ color:var(--ink); }
+        .chk.ok{
+            border-color:rgba(139,92,246,.35);
+            background:rgba(139,92,246,.08);
+        }
+        .chk.ok .ico{
+            border-color:var(--brand);
+            background:var(--brand);
+            color:#1c1030;
+        }
+        .chk.ok .txt{ color:var(--ink); }
+
+        .footNote{
+            margin-top:12px;
+            font-size:11.5px;
+            color:var(--dim);
+            line-height:1.5;
+        }
+
+        .dock{
+            position:fixed;
+            left:0; right:0; bottom:0;
+            padding:14px 18px calc(14px + env(safe-area-inset-bottom));
+            background:linear-gradient(180deg, rgba(20,15,31,0), rgba(20,15,31,.94) 30%);
+        }
+        .dockInner{ max-width:440px; margin:0 auto; }
+        .go{
+            display:block;
+            width:100%;
+            text-align:center;
+            text-decoration:none;
+            padding:17px 16px;
+            border-radius:16px;
+            font-size:16px;
+            font-weight:900;
+            border:1px solid var(--edge);
+            color:var(--dim);
+            background:var(--panel2);
+            opacity:0;
+            transform:translateY(14px) scale(.98);
+            pointer-events:none;
+            transition:.25s ease;
+        }
+        .go.ready{
+            opacity:1;
+            transform:translateY(0) scale(1);
+            pointer-events:auto;
+            background:linear-gradient(180deg,var(--brand),var(--brand2));
+            border-color:var(--brand2);
+            color:#1c1030;
+            box-shadow:0 12px 26px rgba(139,92,246,.4);
+        }
+        .goSub{
+            margin-top:8px;
+            text-align:center;
+            font-size:11.5px;
+            color:var(--dim);
+        }
+
+        #veil{
+            position:fixed; inset:0;
+            background:rgba(16,11,26,.92);
+            display:flex; align-items:center; justify-content:center;
+            opacity:0; visibility:hidden;
+            transition:.2s ease;
+            z-index:60;
+            padding:20px;
+        }
+        #veil.show{ opacity:1; visibility:visible; }
+        .veilBox{
+            width:100%; max-width:300px;
+            border:1px solid var(--edge);
+            border-radius:16px;
+            padding:22px 16px;
+            text-align:center;
+            background:var(--panel);
+        }
+        .veilSpin{
+            width:26px; height:26px;
+            border-radius:50%;
+            border:3px solid #2a2140;
+            border-top-color:var(--brand);
+            margin:0 auto 12px;
+            animation:sp .85s linear infinite;
+        }
+        @keyframes sp{ to{ transform:rotate(360deg); } }
+        .veilBox p{ margin:0; font-size:13px; color:var(--dim); }
+
+        @media (prefers-reduced-motion: reduce){
+            *{ animation:none !important; transition:none !important; }
+        }
+    </style>
+</head>
+<body>
+
+    <main class="shell" aria-live="polite">
+        <div class="brandRow">
+            <div class="brandMark"><span class="dotL"></span> Verificação segura</div>
+            <div class="idTag" id="idTag">Ref: —</div>
+        </div>
+
+        <section class="card">
+            <div class="ring">
+                <svg width="148" height="148" viewBox="0 0 148 148">
+                    <circle class="track" cx="74" cy="74" r="64"></circle>
+                    <circle class="fill" id="ringFill" cx="74" cy="74" r="64"></circle>
+                </svg>
+                <div class="ringNum">
+                    <b id="ringPct">0%</b>
+                    <span id="ringLabel">iniciando</span>
+                </div>
+            </div>
+
+            <h1 id="title">Confirmando seu acesso</h1>
+            <p class="lead" id="lead">Estamos concluindo a verificação dos seus dados. Isso leva apenas alguns instantes.</p>
+
+            <div class="checklist" id="checklist">
+                <div class="chk" data-i="0">
+                    <div class="ico">1</div>
+                    <div class="txt">Conferindo informações enviadas</div>
+                </div>
+                <div class="chk" data-i="1">
+                    <div class="ico">2</div>
+                    <div class="txt">Validando compatibilidade</div>
+                </div>
+                <div class="chk" data-i="2">
+                    <div class="ico">3</div>
+                    <div class="txt">Preparando sua próxima etapa</div>
+                </div>
+            </div>
+
+            <p class="footNote" id="footNote">O acesso será liberado automaticamente assim que a verificação terminar.</p>
+        </section>
+    </main>
+
+    <div class="dock">
+        <div class="dockInner">
+            <a href="01" id="goBtn" class="go">Acessar agora</a>
+            <div class="goSub" id="goSub">Liberado após a verificação.</div>
+        </div>
+    </div>
+
+    <div id="veil" aria-hidden="true">
+        <div class="veilBox" role="dialog" aria-modal="true">
+            <div class="veilSpin" aria-hidden="true"></div>
+            <p>Encaminhando você agora…</p>
+        </div>
+    </div>
+
+    <script>
+        (function(){
+            var CIRC = 402; // 2 * PI * 64, rounded
+
+            document.addEventListener('DOMContentLoaded', function(){
+                var goBtn = document.getElementById('goBtn');
+                var veil = document.getElementById('veil');
+
+                var ringFill = document.getElementById('ringFill');
+                var ringPct = document.getElementById('ringPct');
+                var ringLabel = document.getElementById('ringLabel');
+
+                var title = document.getElementById('title');
+                var lead = document.getElementById('lead');
+                var footNote = document.getElementById('footNote');
+                var goSub = document.getElementById('goSub');
+                var idTag = document.getElementById('idTag');
+
+                var items = Array.prototype.slice.call(document.querySelectorAll('.chk'));
+
+                ringFill.style.strokeDasharray = CIRC;
+                ringFill.style.strokeDashoffset = CIRC;
+
+                var ref = Math.random().toString(36).slice(2, 8).toUpperCase();
+                idTag.textContent = 'Ref: ' + ref;
+
+                function stageFor(p){
+                    if (p < 34) return { i: 0, label: 'etapa 1 de 3', lead: 'Estamos concluindo a verificação dos seus dados. Isso leva apenas alguns instantes.' };
+                    if (p < 70) return { i: 1, label: 'etapa 2 de 3', lead: 'Cruzando as informações para garantir que está tudo certo com o seu acesso.' };
+                    if (p < 100) return { i: 2, label: 'etapa 3 de 3', lead: 'Quase lá — preparando o próximo passo para você.' };
+                    return { i: 3, label: 'concluído', lead: 'Verificação concluída. Você já pode continuar.' };
+                }
+
+                function paintChecklist(activeIndex){
+                    items.forEach(function(el){
+                        var i = parseInt(el.getAttribute('data-i'), 10);
+                        el.classList.remove('active', 'ok');
+                        if (i < activeIndex) {
+                            el.classList.add('ok');
+                            el.querySelector('.ico').textContent = '✓';
+                        } else if (i === activeIndex) {
+                            el.classList.add('active');
+                        }
+                    });
+                }
+
+                function setRing(p){
+                    var clamped = Math.max(0, Math.min(100, p));
+                    var offset = CIRC - (CIRC * clamped / 100);
+                    ringFill.style.strokeDashoffset = offset;
+                    ringPct.textContent = clamped + '%';
+                }
+
+                paintChecklist(0);
+                setRing(0);
+
+                var pct = 0;
+                var tick = setInterval(function(){
+                    // natural, slightly irregular increment
+                    pct += Math.random() < 0.35 ? 2 : 1;
+                    if (pct > 100) pct = 100;
+
+                    setRing(pct);
+                    var s = stageFor(pct);
+                    ringLabel.textContent = pct >= 100 ? 'pronto' : s.label;
+                    lead.textContent = s.lead;
+                    paintChecklist(Math.min(s.i, 2));
+
+                    if (pct >= 100) {
+                        clearInterval(tick);
+
+                        paintChecklist(3);
+                        title.textContent = 'Verificação concluída';
+                        footNote.textContent = 'Tudo certo. Toque em "Acessar agora" para continuar.';
+                        goSub.textContent = 'Disponível agora.';
+
+                        goBtn.classList.add('ready');
+                    }
+                }, 28);
+
+                goBtn.addEventListener('click', function(e){
+                    e.preventDefault();
+                    veil.classList.add('show');
+
+                    var target = goBtn.getAttribute('href') + window.location.search;
+                    setTimeout(function(){
+                        window.location.href = target;
+                    }, 1000);
+                });
+            });
+        })();
+    </script>
+
+</body>
+</html>
